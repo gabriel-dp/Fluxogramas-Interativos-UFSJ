@@ -1,8 +1,18 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+	"headers": [
+		{
+			"source": "/(sign-in|dashboard)(/.*)?",
+			"headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+		}
+	],
+	"rewrites": [
+		{
+			"source": "/sitemap.xml",
+			"destination": "/api/sitemap"
+		},
+		{
+			"source": "/(.*)",
+			"destination": "/index.html"
+		}
+	]
 }
