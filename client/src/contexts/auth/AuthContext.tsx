@@ -44,9 +44,9 @@ export function AuthProvider(props: React.PropsWithChildren) {
 		async function refresh() {
 			try {
 				const response = await api.post<{ user: IUser; token: string }>("/auth/refresh", {}, { withCredentials: true });
-				const { user, token } = response.data;
-				setUser(user);
-				setToken(token);
+				const session = response.status === 204 ? undefined : response.data;
+				setUser(session?.user);
+				setToken(session?.token);
 			} catch (err) {
 				setUser(undefined);
 				setToken(undefined);

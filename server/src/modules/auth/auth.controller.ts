@@ -39,7 +39,8 @@ async function signIn(req: Request, res: Response) {
 }
 
 async function refreshToken(req: Request, res: Response) {
-	const { refreshToken } = req.cookies as { refreshToken: string };
+	const { refreshToken } = req.cookies as { refreshToken?: string };
+	if (!refreshToken) return res.sendStatus(204);
 
 	try {
 		const refreshTokenData = getDataFromRefreshToken(refreshToken);

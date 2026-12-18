@@ -47,6 +47,10 @@ export default function useApi(): AxiosInstance {
 						refreshingRef.current = true;
 
 						const refreshRes = await api.post<{ token: string }>("/auth/refresh");
+						if (refreshRes.status === 204) {
+							await logout();
+							return Promise.reject(error);
+						}
 						const newAccessToken = refreshRes.data.token;
 						setAccessToken(newAccessToken);
 

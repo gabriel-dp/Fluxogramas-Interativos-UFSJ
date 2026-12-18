@@ -2,9 +2,9 @@ FROM node:20
 
 WORKDIR /app
 
-COPY ../docker ./docker
-
 COPY ./package.json ./package-lock.json /
+COPY ./prisma/schema.prisma /prisma/schema.prisma
+
 RUN npm install
 
 COPY . .

@@ -46,23 +46,39 @@ export default function ActionButtons() {
 
 	// prettier-ignore
 	const buttons = [
-		<SecondaryButton key="theme" onClick={toggleTheme}>
-			{!darkMode ? <DarkIcon className="icon" /> : <LightIcon className="icon" />}
+		<SecondaryButton 
+			key="theme" 
+			aria-label={darkMode ? "Ativar tema claro" : "Ativar tema escuro"} 
+			onClick={toggleTheme}
+		>
+			{!darkMode 
+				? <DarkIcon className="icon" aria-hidden="true" /> 
+				: <LightIcon className="icon" aria-hidden="true" />}
 		</SecondaryButton>,
-		<SecondaryButton key="auth" onClick={handleAuthButton}>
-			{!isAuthPage() ? <AuthIcon className="icon"/> : <HomeIcon className="icon"/>}
+		<SecondaryButton 
+			key="auth" 
+			aria-label={isAuthPage() ? "Voltar ao início" : isAuthenticated ? "Abrir painel" : "Entrar"}
+			onClick={handleAuthButton}
+		>
+			{!isAuthPage() 
+				? <AuthIcon className="icon" aria-hidden="true" /> 
+				: <HomeIcon className="icon" aria-hidden="true" />}
 		</SecondaryButton>,
 		...(isAuthenticated ? [
-			<SecondaryButton key="logout" onClick={() => void handleLogout()}>
-				<LogoutIcon className="icon"/>
+			<SecondaryButton 
+				key="logout" 
+				aria-label="Sair da conta" 
+				onClick={() => void handleLogout()}
+			>
+				<LogoutIcon className="icon" aria-hidden="true" />
 			</SecondaryButton>
 		] : []),
 	];
 
 	return (
 		<ButtonsStack quantity={buttons.length}>
-			<MainButton>
-				<MainIcon />
+			<MainButton aria-label="Opções">
+				<MainIcon aria-hidden="true" />
 			</MainButton>
 			{buttons.map((button) => button)}
 		</ButtonsStack>

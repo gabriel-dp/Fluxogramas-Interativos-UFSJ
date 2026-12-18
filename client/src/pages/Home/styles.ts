@@ -8,7 +8,7 @@ export const Screen = styled.div`
 	align-items: center;
 `;
 
-export const HomeContainer = styled.div`
+export const HomeContainer = styled.main`
 	width: min(100%, 40rem);
 	min-height: 100svh;
 	padding: 2.5rem 1.5rem 2rem 1.5rem;
