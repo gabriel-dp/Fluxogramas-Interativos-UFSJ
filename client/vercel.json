@@ -8,7 +8,11 @@
 	"rewrites": [
 		{
 			"source": "/sitemap.xml",
-			"destination": "/api/sitemap"
+			"destination": "/public/sitemap"
+		},
+		{
+			"source": "/api/:path*",
+			"destination": "https://api-fluxogramas-interativos-ufsj.vercel.app/:path*"
 		},
 		{
 			"source": "/(.*)",
