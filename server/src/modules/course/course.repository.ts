@@ -44,6 +44,9 @@ const CourseRepository: Repository<ICourseComplete, CreateCourseData, UpdateCour
 	async getAll() {
 		return prisma.course.findMany({
 			select: defaultSelectFields,
+			orderBy: {
+				name: "asc",
+			},
 		});
 	},
 
