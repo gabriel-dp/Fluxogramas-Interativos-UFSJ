@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 export const Screen = styled.main`
@@ -20,12 +21,22 @@ export const Header = styled.div`
 	align-items: center;
 	gap: 0.5rem;
 
-	p {
-		font-size: 1.25rem;
-		font-weight: bold;
+	.title {
+		width: 100%;
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		gap: 1rem;
+
+		h1 {
+			display: inline;
+			font-size: 1.25rem;
+			font-weight: bold;
+			flex: 0 0 calc(100% - 5rem);
+		}
 	}
 
-	div {
+	.info {
 		span {
 			white-space: nowrap;
 			display: inline-block;
@@ -45,6 +56,14 @@ export const Header = styled.div`
 		column-gap: 1.5rem;
 		row-gap: 0.5rem;
 	}
+`;
+
+export const BackLink = styled(Link)`
+	width: 1.5rem;
+	font-size: 1rem;
+	color: ${(props) => props.theme.text};
+	text-decoration: none;
+	text-align: right;
 `;
 
 export const CurriculumContainer = styled.div`

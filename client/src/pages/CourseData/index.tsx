@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import { FaClock as TimeIcon, FaBook as BookIcon, FaMapMarkerAlt as LocationIcon } from "react-icons/fa";
+import {
+	FaClock as TimeIcon,
+	FaBook as BookIcon,
+	FaMapMarkerAlt as LocationIcon,
+	FaArrowLeft as BackIcon,
+} from "react-icons/fa";
 
+import { Routes } from "@/routes";
 import { ICourseComponents } from "@/types/course";
 import useCourseService from "@/services/courseService";
 import Curriculum, { CurriculumHandle } from "@/components/curriculum/Curriculum";
@@ -12,7 +18,7 @@ import useModal from "@/contexts/modal/useModal";
 import HelpInstructions from "@/components/layout/Modals/components/HelpInstructions";
 import useStoredState from "@/hooks/useStoredState";
 
-import { Screen, Header, CurriculumContainer, ActionsBarContainer } from "./styles";
+import { Screen, Header, CurriculumContainer, ActionsBarContainer, BackLink } from "./styles";
 
 export default function CourseData() {
 	const { code } = useParams();
@@ -62,8 +68,13 @@ export default function CourseData() {
 	return (
 		<Screen>
 			<Header>
-				<p>{course ? course.name : "-"}</p>
-				<div>
+				<div className="title">
+					<BackLink to={Routes.home}>
+						<BackIcon className="icon" />
+					</BackLink>
+					<h1>{course ? course.name : "-"}</h1>
+				</div>
+				<div className="info">
 					<span>
 						<TimeIcon className="icon" /> {course ? course.shift.name : "-"}
 					</span>

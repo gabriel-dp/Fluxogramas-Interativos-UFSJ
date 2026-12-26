@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { Routes } from "@/routes";
 import useCourseService from "@/services/courseService";
@@ -36,11 +36,6 @@ export default function Home() {
 		}
 	}, [allCourses, search]);
 
-	const navigate = useNavigate();
-	function handleCourseClick(code: string) {
-		navigate(Routes.course(code));
-	}
-
 	return (
 		<Screen>
 			<HomeContainer>
@@ -51,7 +46,7 @@ export default function Home() {
 						<Loading />
 					) : (
 						selectedCourses.map((course) => (
-							<CourseElement key={course.code} onClick={() => handleCourseClick(course.code)}>
+							<CourseElement key={course.code} to={Routes.course(course.code)}>
 								<div className="course-name">
 									<p>{course.name}</p>
 								</div>

@@ -66,6 +66,10 @@ export const SecondaryButton = styled.button`
 	background-color: ${(props) => props.theme.primary};
 	cursor: pointer;
 
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
 	& {
 		color: ${(props) => props.theme.primaryText};
 		font-size: 1rem;

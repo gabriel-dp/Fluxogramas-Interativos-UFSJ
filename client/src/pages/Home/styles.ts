@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 export const Screen = styled.div`
 	width: 100%;
@@ -32,7 +33,7 @@ export const CoursesContainer = styled.div`
 	gap: 0.5rem;
 `;
 
-export const CourseElement = styled.div`
+export const CourseElement = styled(Link)`
 	width: 100%;
 	padding: 1rem 1.5rem;
 	border-radius: 0.5rem;
@@ -41,6 +42,9 @@ export const CourseElement = styled.div`
 	overflow: hidden;
 	user-select: none;
 	cursor: pointer;
+
+	color: ${(props) => props.theme.text};
+	text-decoration: none;
 
 	display: flex;
 	flex-direction: row;
